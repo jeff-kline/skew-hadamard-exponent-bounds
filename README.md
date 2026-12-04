@@ -8,7 +8,7 @@ Jeffery Kline
 
 A skew Hadamard matrix is a square matrix of $\pm1$ entries with orthogonal rows, in which every diagonal entry is $1$ and every other entry is the negative of its mirror image across the diagonal. In 1978 Seberry conjectured that every odd number $p$ is the odd part of the order of such a matrix, so that some order $2^e p$ occurs. Table 5 of Cati and Pasechnik records, for odd $p$, the least exponent $e$ known to them.
 
-The paper lowers eleven of those entries, each with a certificate that can be checked exactly. At $p=659$ the exponent falls from 800516 to 10, giving a matrix of order 674,816, and with the exceptional block used there no smaller exponent is possible. At $p=337$ it falls from 18 to 7. The construction is Seberry's 1978 method: blocks built from a finite field are substituted into an orthogonal design whose order is a power of two, and the certificates were found by computer search. The same method gives explicit exponents for every prime power congruent to 3 or 5 modulo 8 or to 7 modulo 16. At the prime 509203, for example, exponent 38 suffices.
+The paper lowers eleven of those entries, each with a certificate that can be checked exactly. At $p=659$ the exponent falls from 800516 to 10, giving a matrix of order 674,816, and with the exceptional block used there no smaller exponent is possible. At $p=337$ it falls from 18 to 7. The construction is Seberry's 1978 method: blocks built from a finite field are substituted into an orthogonal design whose order is a power of two, and the certificates were found by computer search. The same method gives explicit exponents for every prime power congruent to 3 or 5 modulo 8 or to 7 modulo 16. At the prime 509203 the general formula gives exponent 42451, and a separate choice of design weights gives 38.
 
 | Odd part $p$ | Table 5 exponent | Exponent here | Order |
 |---:|---:|---:|---:|
@@ -25,7 +25,7 @@ The paper lowers eleven of those entries, each with a certificate that can be ch
 | 829 | 53 | 14 | 13,582,336 |
 | 877 | 13 | 12 | 3,592,192 |
 
-The row for 761 is not an improvement: an earlier skew Hadamard matrix of order $4\cdot761$ gives exponent 2, and doubling it gives the order shown. It is included as a check on the construction.
+All twelve displayed exponents are below the values printed in Table 5. We report eleven improvements and include 761 as a check, since an earlier skew Hadamard matrix of order $4\cdot761$ already gives exponent 2 there and doubling it gives the order shown.
 
 ## What is new
 
@@ -34,7 +34,7 @@ Seberry built skew Hadamard matrices with a prescribed odd part by substituting 
 New in this paper:
 
 - **Eleven lower entries in Table 5 (principal result).** A skew Hadamard matrix of order $2^e p$ exists for the eleven pairs $(p,e)$ in the table other than 761, each lower than the printed exponent. Each is proved by an exact certificate. At $p=659$ the exponent is 10, against 800516 in the table. For the exceptional block used there, the inequality $p\cdot2^e-1\ge(p-2)^2$ shows that 10 is the least possible.
-- **Explicit exponents for three prime-power classes.** If $p=8k+3$ is a prime power with $k\ge1$, a skew Hadamard matrix of order $p\cdot2^{3+L+u}$ exists, where $L=\lceil\log_2 k\rceil$ and $u$ is the multiplicative order of 2 modulo $4k+1$. The paper gives similar explicit exponents for prime powers congruent to 7 modulo 16 and to 5 modulo 8. At 509203 a direct choice of weights gives exponent 38.
+- **Explicit exponents for three prime-power classes.** If $p=8k+3$ is a prime power with $k\ge1$, a skew Hadamard matrix of order $p\cdot2^{3+L+u}$ exists, where $L=\lceil\log_2 k\rceil$ and $u$ is the multiplicative order of 2 modulo $4k+1$. The paper gives similar explicit exponents for prime powers congruent to 7 modulo 16 and to 5 modulo 8. At 509203 this formula gives exponent 42451, while a separate choice of design weights gives 38.
 - **Three small tools.** The paper gives a criterion showing that the required design weights fit inside Robinson's design. It also gives a search for short sequences that are constant on cosets of a multiplicative subgroup, and the necessary inequality above.
 
 Not new:
@@ -50,7 +50,7 @@ The comparison is with the printed Table 5 and the sources in the [prior-work re
 
 - Seberry stated the odd-part conjecture and gave the substitution method, including her Theorems 2 and 3 and the list of known designs used here. [Seberry 1978](https://documents.uow.edu.au/~jennie/WEBPDF/066_1978.pdf)
 - Robinson and Seberry constructed the designs of types A and B (Corollary 14). [Robinson and Seberry 1977](https://documents.uow.edu.au/~jennie/WEBPDF/060_1977.pdf)
-- Delsarte, Goethals and Seidel showed that a weighing matrix of weight one less than its order is equivalent to a conference matrix, which is skew when the order is divisible by 4. [Delsarte, Goethals and Seidel 1971](https://doi.org/10.4153/CJM-1971-091-X)
+- Delsarte, Goethals and Seidel showed that every weighing matrix of weight one less than its order, with order divisible by 4, is equivalent to a skew conference matrix. [Delsarte, Goethals and Seidel 1971](https://doi.org/10.4153/CJM-1971-091-X)
 - Szekeres constructed skew Hadamard matrices of order $2(q+1)$ for every prime power $q\equiv5\pmod 8$. [Szekeres 1969](https://doi.org/10.5169/seals-43227)
 - Cati and Pasechnik compiled the table of least known exponents compared here. [Cati and Pasechnik, Table 5](https://arxiv.org/abs/2411.18897v2)
 - A November 2026 catalogue gives a skew Hadamard matrix of order $4\cdot761$. [Earlier 761 certificate](https://github.com/vatskishan03/Hadamard/tree/d885022144ba6bf4efa8315e14871a3736947527/skew/3044)
