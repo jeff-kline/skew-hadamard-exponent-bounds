@@ -2,7 +2,7 @@
 
 Jeffery Kline · December 3, 2026 · local preprint for review
 
-A real skew Hadamard matrix exists at each order below. The exponent is the power of two multiplying the odd part. The comparison is with Table 5 of Cati and Pasechnik, version 2.
+A real skew Hadamard matrix exists at each order below. The exponent is $e$, where $2^e$ is the power of two multiplying the odd part. The comparison is with Table 5 of Cati and Pasechnik, version 2.
 
 | Odd part | Table 5 | This construction | Matrix order |
 |---:|---:|---:|---:|

@@ -33,13 +33,16 @@ order of such a matrix, so that some order \(2^e p\) occurs. Table~5 of
 Cati and Pasechnik records, for odd \(p\), the least exponent \(e\) known
 to them. We lower eleven of its entries, each with a certificate that can
 be checked exactly. At \(p=659\) the exponent falls from 800516 to 10,
-giving a matrix of order 674,816; at \(p=337\) it falls from 18 to 7.
-The method is not new. It is Seberry's 1978 construction: blocks built
-from a finite field are substituted into an orthogonal design whose order
-is a power of two. What is new is what it yields when carried out: the
-certificates, found by a computer search, and complete proofs with
-explicit exponents for every prime power congruent to 3 or 5 modulo 8 or
-to 7 modulo 16. At the prime 509203, for example, the exponent is 38. \Djokovic{} and Seberry announced
+giving a matrix of order 674,816, and with the exceptional block used
+there no smaller exponent is possible. At \(p=337\) it falls from 18
+to 7. The construction is Seberry's 1978 method: blocks built from a
+finite field are substituted into an orthogonal design whose order is a
+power of two, and the certificates were found by computer search. One
+class theorem specializes her Theorem~3; the other two use complex blocks
+from the quadratic character of the field and prove that the required
+design weights fit. Together they give explicit exponents for every prime
+power congruent to 3 or 5 modulo 8 or to 7 modulo 16. At the prime
+509203, for example, exponent 38 suffices. \Djokovic{} and Seberry announced
 an asymptotic existence theorem for skew Hadamard matrices in these classes
 in 2025; the announcement states no exponent bound.
 \end{abstract}
@@ -48,8 +51,8 @@ in 2025; the announcement states no exponent bound.
 A Hadamard matrix \(H\) of order \(N\) is a square matrix of \(\pm1\)
 entries whose rows are orthogonal, so that \(HH\T=NI\). It is
 \emph{skew} if \(H+H\T=2I\): every diagonal entry is \(1\), and every
-other entry is the negative of its mirror image across the diagonal. All
-matrices here are real. Write the order as \(N=2^e p\) with \(p\) odd; we
+other entry is the negative of its mirror image across the diagonal. The
+Hadamard matrices constructed here are real. Write the order as \(N=2^e p\) with \(p\) odd; we
 call \(p\) the odd part and \(e\) the exponent.
 
 Seberry conjectured that every odd \(p\) is the odd part of some skew
@@ -107,24 +110,25 @@ The 2025 census of \Djokovic{} and Seberry~\cite{ds25} lists skew order
 the catalogue.
 
 \paragraph{What is new.}
-The method is not. Substitution into a dyadic orthogonal design, the
-weight-one block with a zero diagonal and the final conference-matrix
-step are Seberry's~\cite{sk}; the designs are Robinson's~\cite{rs}; the
-blocks come from Paley's quadratic character and from cyclotomic classes.
-Theorem~4 is Seberry's Theorem~3 with one weight fixed at~1, which places
-the design it needs in her list~(A1) of types known to exist. Theorems~2
-and~3 use complex blocks built from the quadratic character of the field
-of order \(p\); we did not find these blocks in her paper, but they are
-built and checked the same way as her real ones. Three
-small tools are ours: the partition criterion~(3), which shows that the
-required designs exist by merging variables of Robinson's design; a
-search for short words that are constant on cosets of a multiplicative
-subgroup, matched to the dyadic weights by repeated halving; and the
-necessary inequality in Section~3. None of these is a new construction
-principle. The new content is the output: the certificates, eleven of
-which lower a printed entry of Table~5, and complete proofs with
-explicit exponents for three prime-power classes. We found no earlier
-construction at these orders. In the classes congruent to 3 modulo 8
+The construction is Seberry's~\cite{sk}: substitution into a dyadic
+orthogonal design, a weight-one block with a zero diagonal, and the
+conference-matrix step of Delsarte, Goethals and Seidel~\cite{dgs}. The
+designs are Robinson's type~A and Robinson and Seberry's type~B~\cite[p.~53,
+Corollary~14]{rs}; the blocks come from Paley's quadratic character and
+from cyclotomic classes. Theorem~4 specializes Seberry's Theorem~3: fixing
+one weight at~1 places the design it needs in her list~(A1) of types
+known to exist. Theorems~2 and~3 use complex blocks built from the
+quadratic character of the field of order \(p\), which we did not find
+in her paper, and prove by the partition criterion~(3) that the required
+design weights fit. The word certificates come from a search for short
+words constant on cosets of a multiplicative subgroup, matched to the
+dyadic weights by repeated halving. The necessary inequality in
+Section~3 shows that exponent 10 is the least possible at 659 for the
+exceptional block used there. None of these is a new construction
+principle; the contribution is the explicit certificates and exponents
+they produce. Eleven of the twelve rows lower a printed entry of
+Table~5. The twelfth, 761, follows from the earlier \(761(2)\) by
+doubling and serves as a check. In the classes congruent to 3 modulo 8
 and to 7 modulo 16, the earlier published proofs we found cover only
 members with an extra arithmetic condition, such as \(2p-1\) being a
 prime power~\cite{sz69}; 659 is not one of them. De Launey reported an asymptotic existence theorem
