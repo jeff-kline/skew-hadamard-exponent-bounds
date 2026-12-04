@@ -1,10 +1,12 @@
 # Explicit exponent bounds for skew Hadamard matrices with prime-power odd part
 
-Jeffery Kline
+Jeffery Kline · Local release candidate v0.1.0 · 3 December 2026
 
-**Status: draft, December 2026.** This version has not been released, and no DOI has been assigned. Independent expert review is pending.
+This version has not been released, and no DOI has been assigned. Independent expert review is pending.
 
 [Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Prior-work record](prior-work.md)
+
+[Verification instructions](VERIFICATION.md) · [Release status](ADMISSION.md) · [Corrections](CORRECTIONS.md)
 
 A skew Hadamard matrix is a square matrix of $\pm1$ entries with orthogonal rows, in which every diagonal entry is $1$ and every other entry is the negative of its mirror image across the diagonal. In 1978 Seberry conjectured that every odd number $p$ is the odd part of the order of such a matrix, so that some order $2^e p$ occurs. Table 5 of Cati and Pasechnik records, for odd $p$, the least exponent $e$ known to them.
 
@@ -39,7 +41,7 @@ Not new:
 - The construction itself, the designs, the conference-matrix step, and the blocks built from the quadratic character and from cyclotomic classes are credited prior work.
 - The class theorem for 5 modulo 8 specializes Seberry's Theorem 3. Fixing one weight at 1 places the design it needs in her own list of types known to exist.
 - The complex blocks used for the classes 3 modulo 8 and 7 modulo 16 were not found in Seberry's paper. They are built and checked the same way as her real blocks.
-- Existence in these classes is not claimed as new. De Launey reported an asymptotic existence theorem for skew Hadamard matrices in 2010, and Đoković and Seberry announced one for prime powers congruent to 3 modulo 4 or 5 modulo 8 in 2025. As far as we found, neither has appeared with a proof or an exponent. The earlier published proofs we found in the classes 3 modulo 8 and 7 modulo 16 cover only members with an extra condition, such as $2p-1$ being a prime power; for those members Szekeres's construction already gives exponent 2. In the class 5 modulo 8, Wallis and Whiteman give exponent 3 when $2p-1$ is a prime power congruent to 9 modulo 16. The new content here is the explicit exponents for the whole classes and complete proofs.
+- Existence in these classes is not claimed as new. A 2010 note of Seberry and Mitrouli records a report by de Launey of an asymptotic existence theorem for skew Hadamard matrices, and Đoković and Seberry announced one for prime powers congruent to 3 modulo 4 or 5 modulo 8 in 2025. As far as we found, neither has appeared with a proof or an exponent. The earlier published proofs we found in the classes 3 modulo 8 and 7 modulo 16 cover only members with an extra condition, such as $2p-1$ being a prime power; for those members Szekeres's construction already gives exponent 2. In the class 5 modulo 8, Wallis and Whiteman give exponent 3 when $2p-1$ is a prime power. The new content here is the explicit exponents for the whole classes and complete proofs.
 
 The comparison is with the printed Table 5, the published skew families we could find, and the sources in the [prior-work record](prior-work.md). A construction we did not find, or a special case of a general theorem, could give a smaller exponent at some of these odd parts.
 
@@ -49,11 +51,11 @@ The comparison is with the printed Table 5, the published skew families we could
 - Robinson and Seberry constructed the designs of types A and B (Corollary 14). [Robinson and Seberry 1977](https://documents.uow.edu.au/~jennie/WEBPDF/060_1977.pdf)
 - Delsarte, Goethals and Seidel showed that every weighing matrix of weight one less than its order, with order divisible by 4, is equivalent to a skew conference matrix. [Delsarte, Goethals and Seidel 1971](https://doi.org/10.4153/CJM-1971-091-X)
 - Szekeres constructed skew Hadamard matrices of order $2(q+1)$ for every prime power $q\equiv5\pmod 8$. [Szekeres 1969](https://doi.org/10.5169/seals-43227)
-- Wallis and Whiteman constructed skew Hadamard matrices of order $4(q+1)$ for every prime power $q\equiv9\pmod{16}$. [Wallis and Whiteman 1972](https://doi.org/10.1017/S0004972700044993)
+- Seberry Wallis and Whiteman constructed skew Hadamard matrices of order $4(q+1)$ for every prime power $q\equiv9\pmod{16}$. [Seberry Wallis and Whiteman 1972](https://doi.org/10.1017/S0004972700044993)
 - Cati and Pasechnik compiled the table of least known exponents compared here. [Cati and Pasechnik, Table 5](https://arxiv.org/abs/2411.18897v2)
 - A November 2026 catalogue gives a skew Hadamard matrix of order $4\cdot761$. [Earlier 761 certificate](https://github.com/vatskishan03/Hadamard/tree/d885022144ba6bf4efa8315e14871a3736947527/skew/3044)
 - Seberry and Mitrouli asked whether skew Hadamard matrices exist asymptotically and recorded de Launey's report of such a theorem. [Seberry and Mitrouli 2010](https://documents.uow.edu.au/~jennie/WEB/WEB10/CCDS-56.pdf)
-- Đoković and Seberry announced asymptotic existence for prime powers congruent to 3 modulo 4 or 5 modulo 8. Their 2025 census lists order $4p$ as undecided at all twelve odd parts named above. [HADAMARD 2025 abstract, p. 24](https://us.ticmeet.com/assets/archivos/d6f1d9b8-d39f-4888-925a-7eb81c4905cc/Book_of_abstracts.pdf#page=29) · [Census manuscript](https://us.ticmeet.com/assets/archivos/d6f1d9b8-d39f-4888-925a-7eb81c4905cc/jenni-paper.pdf)
+- Đoković and Seberry announced asymptotic existence for prime powers congruent to 3 modulo 4 or 5 modulo 8. Their 2025 census lists order $4p$ as undecided at all twelve odd parts named above. [HADAMARD 2025 abstract, p. 24](https://us.ticmeet.com/assets/archivos/d6f1d9b8-d39f-4888-925a-7eb81c4905cc/Book_of_abstracts.pdf#page=29) ([archived](https://web.archive.org/web/20260520063423/https://us.ticmeet.com/assets/archivos/d6f1d9b8-d39f-4888-925a-7eb81c4905cc/Book_of_abstracts.pdf)) · [Census manuscript](https://us.ticmeet.com/assets/archivos/d6f1d9b8-d39f-4888-925a-7eb81c4905cc/jenni-paper.pdf) ([archived](https://web.archive.org/web/20260520074638/https://us.ticmeet.com/assets/archivos/d6f1d9b8-d39f-4888-925a-7eb81c4905cc/jenni-paper.pdf))
 
 ## Check the certificates
 
@@ -85,7 +87,9 @@ build/skew-exponent-real 829 6 14 5 4
 build/skew-exponent-real 877 6 12 4 4
 ```
 
-The real search takes the prime, the number of word classes, the maximum exponent, the number of free low weights and the period of the exceptional word. The file `evidence/real-words.tsv` stores the generator and every mask. Section 3 of the paper gives the bit and shift conventions.
+The script `cheap-five.rb` repeats the five-block sweep over the 19 primes congruent to 3 modulo 8 in Table 5. For each it prints the least exponent that the five-block substitution reaches with a type A partition, such as 18 at 491. Pairs of words then lower four of these, which gives the exponents in the table.
+
+The words search takes the prime, the number of pairs of opposite multiplicative classes, the largest exponent to try minus one, and optionally a cap on the number of weight levels searched. The real search takes the prime, the number of word classes, the largest exponent to try, the number of free low weights and the period of the exceptional word. In both programs the number printed before WITNESS is a search counter. The file `evidence/real-words.tsv` stores the generator and every mask. Section 3 of the paper gives the bit and shift conventions. The rows at 761, 829 and 877 reproduce the three check certificates.
 
 ## Rebuild the paper
 

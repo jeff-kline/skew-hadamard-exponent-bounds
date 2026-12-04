@@ -98,7 +98,7 @@ Odd part \(p\)& Table~5 exponent & Exponent here & Order\\\midrule
 \end{center}
 \end{minipage}\par
 \medskip
-\noindent Each row lowers the exponent printed in Table~5. We compared
+\noindent Each row of Theorem~\ref{thm:table} lowers the exponent printed in Table~5. We compared
 the rows with the published skew families we could find, and none gives a
 smaller exponent at these odd parts. The same method also works at 761,
 829 and 877, with exponents 14, 14 and 12 (Section~3), but earlier
@@ -109,7 +109,7 @@ Seberry~\cite[p.~260]{sk}, gives exponent 3 at 829 and 877, where
 \(2p-1\) is 1657 or 1753. Table~5 does not include this family. We keep these three rows
 as checks on the method. The 2025 census of \Djokovic{} and
 Seberry~\cite{ds25} lists skew order \(4p\) as undecided at all twelve
-odd parts named here.
+odd parts named here; at 761 the census predates the catalogue.
 
 \paragraph{What is new.}
 The construction is Seberry's~\cite{sk}: substitution into a dyadic
@@ -135,7 +135,7 @@ and to 7 modulo 16, the earlier published proofs we found cover only
 members with an extra arithmetic condition, such as \(2p-1\) being a
 prime power~\cite{sz69}; 659 is not one of them. In the class
 congruent to 5 modulo 8, Wallis and Whiteman~\cite{ww72} give exponent 3
-when \(2p-1\) is a prime power congruent to 9 modulo 16. A 2010 note of Seberry
+when \(2p-1\) is a prime power. A 2010 note of Seberry
 and Mitrouli~\cite[note added in proof]{sm10} records a report by de Launey of an asymptotic existence theorem for
 skew Hadamard matrices, and
 \Djokovic{} and Seberry announced one for prime powers congruent to 3
@@ -383,8 +383,8 @@ row sum, and every other summand is positive semidefinite. Thus
 \(p2^e-1\ge(p-2)^2\). At 659 this requires \(e\ge10\), which the
 certificate attains. Of the 19 rows, only seven admit a smaller exponent
 under this inequality. Five are in Theorem~\ref{thm:table}. For 107 and 283
-the search using at most seven pairs of opposite multiplicative classes
-found no improvement. Larger searches and different exceptional blocks
+the search found no improvement with one pair of opposite multiplicative
+classes at 107 and with one or three pairs at 283. Larger searches and different exceptional blocks
 remain possible.
 
 \section{Three prime-power classes}
@@ -483,13 +483,16 @@ variables have now been assigned, and (1) finishes the proof.
 Let \(q\equiv5\pmod8\) be a prime power. Seberry~\cite[pp.~265--266]{sk}
 uses the field's quartic cyclotomic matrices \(L,P,N_0\), with the
 nonnegative parameter \(R=|r|\) from the cyclotomic representation
-\(q=s^2+4r^2\). Here \(R\) is odd. Her exceptional matrix is the skew
+\(q=s^2+4r^2\) with \(s\equiv1\pmod4\) and \(\gcd(s,q)=1\). Here \(R\) is odd. Her exceptional matrix is the skew
 zero-diagonal \(L\) multiplied by the inversion permutation. The full
 blocks are \(J,K,P,N_0\). The labelling matters: with classes
 \(C_j=\{g^{4i+j}\}\), replacing the primitive root \(g\) by \(g^{-1}\)
-exchanges \(C_1\) and \(C_3\) and changes the sign of \(r\). We take the
-choice of \(g\) for which
-\(LL\T+RN_0N_0\T=(Rq+R+q)I-(R+1)J\); one of \(g,g^{-1}\) satisfies it.
+exchanges \(C_1\) and \(C_3\). The cyclotomic numbers of order four give
+\(LL\T=qI-J\pm2RQ\), with \(Q\) the quadratic-character matrix of the
+field. The change of root replaces \(L(x)\) by \(L(\eta x)\) with
+\(\eta\in C_1\), a nonsquare, so it reverses the sign. We take the root
+with the plus sign, equivalently
+\(LL\T+RN_0N_0\T=(Rq+R+q)I-(R+1)J\).
 Her calculation gives skew order \(hq\)
 whenever a dyadic design has weights \((1,a,b,c,c+R)\) satisfying
 \[
@@ -529,7 +532,8 @@ The words for \(L,N_0,P\) equal \(+1\) on \(C_0\cup C_1,\ C_0\cup C_2,\)
 and \(C_1\cup C_3\), respectively, and \(-1\) on the other nonzero
 field elements. Their values at zero are \(0,-1,-1\).
 The supplement checks the dyadic partitions and the full weighted
-Gram at every shift. The real words in Section~3 give the smaller exponents in Theorem~1.
+Gram at every shift. The real words in Section~3 give smaller exponents
+at both primes.
 
 \section{Relation to Seberry's 1978 constructions}
 
@@ -539,9 +543,11 @@ argument uses the coin equation \((p+1)a+(p-3)b=2^t\), a design
 with two unit slots, and the conference equivalence theorem.
 Her Theorem~3~\cite[pp.~265--266]{sk} treats \(q=s^2+4r^2\equiv5\pmod8\)
 under a design-existence hypothesis of type \((1,a,b,c,c+|r|)\).
-Our first five weights have precisely this form with \(|r|=1\).
-We use the quadratic character of the field of order \(p\) itself and
-prove the required design exists by partitioning Robinson's type A.
+Our Theorem~2 uses weights of this form with \(|r|=1\), but with blocks
+from the quadratic character of the field of order \(p\) itself, a
+design shown to exist by partitioning Robinson's type A, and no
+condition on \(2p-1\). No result in this paper uses her Theorem~2 or
+its proof.
 The classical ordinary-Hadamard asymptotic constructions of Seberry
 Wallis~\cite{sw}, Craigen~\cite{cr} and Livinskyi~\cite{li} provide
 the broader background for the dyadic sequence method.
@@ -565,10 +571,8 @@ for every prime power \(q\equiv5\pmod8\), and skew doubling gives every
 exponent \(t\ge2\). Seberry lists this order
 in Summary~2, entry SIII, of the 1978 paper~\cite[p.~260]{sk}, as do
 Seberry and Yamada beside their Theorem~7.4~\cite[p.~497]{sy92}.
-This gives the conclusion of her Theorem~2 for \(p\ge7\).
-No result in this paper uses her Theorem~2 or its proof. Our Theorem~2
-is a different statement: it treats \(p\equiv3\pmod8\) with blocks from
-the field of order \(p\) and needs no condition on \(2p-1\).
+This gives the conclusion of her Theorem~2 for \(p\ge7\); at \(p=3\)
+her bound includes orders 3 and 6, which are not skew orders.
 
 \section{Relation to the 2025 announcement}
 
@@ -583,9 +587,9 @@ theorem. Our contribution here is the explicit
 bounds and their proofs. We make no priority claim for class-level existence.
 
 Cati and Pasechnik obtained the 659 entry by Paley's construction.
-The November 2026 report~\cite{update} lists twelve reductions. Its
-catalogue has 122 distinct orders. Of the 128 orders from exponent two
-through our bound at the twelve odd parts from 311 to 877 treated here, only \(3044=4\cdot761\) occurs there.
+Of the 128 orders from exponent two through our bound at the twelve odd
+parts named here, the November 2026 catalogue~\cite{update} contains only
+\(3044=4\cdot761\).
 
 \paragraph{Role of AI.}
 AI assisted the derivations, the computer verification, the literature
@@ -604,11 +608,11 @@ dispositions.
 \bibitem{rs} P. J. Robinson and J. Seberry, \href{https://documents.uow.edu.au/~jennie/WEBPDF/060_1977.pdf}{Orthogonal designs in powers of two}, \emph{Ars Combin.} \textbf{4} (1977), 43--57.
 \bibitem{sw} J. Seberry Wallis, \href{https://doi.org/10.1016/0097-3165(76)90062-5}{On the existence of Hadamard matrices}, \emph{J. Combin. Theory Ser. A} \textbf{21} (1976), 188--195.
 \bibitem{sk} J. Seberry, \href{https://documents.uow.edu.au/~jennie/WEBPDF/066_1978.pdf}{On skew Hadamard matrices}, \emph{Ars Combin.} \textbf{6} (1978), 255--275.
-\bibitem{ww72} W. D. Wallis and A. L. Whiteman, \href{https://doi.org/10.1017/S0004972700044993}{Some classes of Hadamard matrices with constant diagonal}, \emph{Bull. Austral. Math. Soc.} \textbf{7} (1972), 233--249.
+\bibitem{ww72} J. Seberry Wallis and A. L. Whiteman, \href{https://doi.org/10.1017/S0004972700044993}{Some classes of Hadamard matrices with constant diagonal}, \emph{Bull. Austral. Math. Soc.} \textbf{7} (1972), 233--249.
 \bibitem{update} Generalised Superintelligence, \href{https://generalised.si/research/skew-symmetric-hadamard}{Skew and symmetric Hadamard matrices}, November 2026, with \href{https://github.com/vatskishan03/Hadamard/tree/d885022144ba6bf4efa8315e14871a3736947527/skew}{accompanying construction catalogue}.
 
 \bibitem{sz69} G. Szekeres, \href{https://doi.org/10.5169/seals-43227}{Tournaments and Hadamard matrices}, \emph{L'Enseignement Math\'ematique} (2) \textbf{15} (1969), 269--278.
-\bibitem{sm10} J. Seberry and M. Mitrouli, \href{https://doi.org/10.1007/s12095-010-0036-9}{Some remarks on Hadamard matrices}, \emph{Cryptogr. Commun.} \textbf{2} (2010), 293--306 (\href{https://documents.uow.edu.au/~jennie/WEB/WEB10/CCDS-56.pdf}{accepted manuscript}).
+\bibitem{sm10} J. Seberry and M. Mitrouli, \href{https://doi.org/10.1007/s12095-010-0036-9}{Some remarks on Hadamard matrices}, \emph{Cryptogr. Commun.} \textbf{2} (2010), 293--306 (\href{https://documents.uow.edu.au/~jennie/WEB/WEB10/CCDS-56.pdf}{author manuscript}).
 \bibitem{sy92} J. Seberry and M. Yamada, \href{https://documents.uow.edu.au/~jennie/WEBPDF/175_1992.pdf\#page=69}{Hadamard matrices, sequences, and block designs}, in J. H. Dinitz and D. R. Stinson (eds.), \emph{Contemporary Design Theory: A Collection of Surveys}, Wiley, 1992, 431--560.
 
 \end{thebibliography}
