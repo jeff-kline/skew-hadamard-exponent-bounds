@@ -1,0 +1,602 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={Explicit exponent bounds for skew Hadamard matrices},pdfauthor={Jeffery Kline}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\ord}{\operatorname{ord}}
+% Barred D for the name Đoković (OT1 Computer Modern has no Đ glyph).
+\newcommand{\Dbar}{\leavevmode\rlap{\kern-0.07em\raise0.62ex\hbox{\vrule height 0.085ex depth 0pt width 0.36em}}D}
+\newcommand{\Djokovic}{\Dbar okovi\'c}
+\newtheorem{theorem}{Theorem}
+
+\newtheorem*{sublemma}{Substitution lemma}
+
+\title{\vspace{-1.2cm}Explicit exponent bounds\\for skew Hadamard matrices}
+\author{Jeffery Kline}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A skew Hadamard matrix is a square matrix of \(\pm1\) entries with
+orthogonal rows, in which every diagonal entry is \(1\) and every other
+entry is the negative of its mirror image across the diagonal. In 1978
+Seberry conjectured that every odd number \(p\) is the odd part of the
+order of such a matrix, so that some order \(2^e p\) occurs. Table~5 of
+Cati and Pasechnik records, for odd \(p\), the least exponent \(e\) known
+to them. We lower eleven of its entries, each with a certificate that can
+be checked exactly. At \(p=659\) the exponent falls from 800516 to 10,
+giving a matrix of order 674,816; at \(p=337\) it falls from 18 to 7.
+The method is not new. It is Seberry's 1978 construction: blocks built
+from a finite field are substituted into an orthogonal design whose order
+is a power of two. What is new is what it yields when carried out: the
+certificates, found by a computer search, and complete proofs with
+explicit exponents for every prime power congruent to 3 or 5 modulo 8 or
+to 7 modulo 16. At the prime 509203, for example, the exponent is 38. \Djokovic{} and Seberry announced
+an asymptotic existence theorem for skew Hadamard matrices in these classes
+in 2025; the announcement states no exponent bound.
+\end{abstract}
+
+\section{The exponent bounds}
+A Hadamard matrix \(H\) of order \(N\) is a square matrix of \(\pm1\)
+entries whose rows are orthogonal, so that \(HH\T=NI\). It is
+\emph{skew} if \(H+H\T=2I\): every diagonal entry is \(1\), and every
+other entry is the negative of its mirror image across the diagonal. All
+matrices here are real. Write the order as \(N=2^e p\) with \(p\) odd; we
+call \(p\) the odd part and \(e\) the exponent.
+
+Seberry conjectured that every odd \(p\) is the odd part of some skew
+Hadamard order~\cite[p.~255]{sk}. Doubling a skew Hadamard matrix gives
+another, so once an odd part occurs it occurs at every larger exponent,
+and the question for each \(p\) is how small the exponent can be. Cati
+and Pasechnik~\cite[Section~6 and Table~5]{cp} record, for odd \(p\),
+the least exponent at which a construction was known to them.
+Theorem~\ref{thm:table} below lowers eleven of those entries.
+
+Every row of the theorem uses one method, which follows Seberry's 1978
+paper~\cite{sk}. Section~2 builds square blocks from the additive group of
+a finite field and substitutes them for the variables of an orthogonal
+design whose order is a power of two. The result has exactly one zero in
+each row and column, and a theorem of Delsarte, Goethals and
+Seidel~\cite{dgs} turns it into a skew Hadamard matrix. The order of the
+design sets the exponent. Section~3 proves the individual rows, either
+with explicit design weights or with short sequences found by computer
+search and checked at every shift. Section~4 shows that the method gives
+an explicit exponent for every prime power congruent to 3 or 5 modulo 8
+or to 7 modulo 16. Section~5 compares these constructions with Seberry's
+1978 theorems and explains the gap in the printed proof of her
+Theorem~2. Section~6 relates the class results to the 2025 announcement
+of \Djokovic{} and Seberry~\cite{ds25}.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\begin{theorem}\label{thm:table}
+A real skew Hadamard matrix exists at each of the twelve orders in the last column.
+\end{theorem}
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+Odd part \(p\)& Table~5 exponent & Exponent here & Order\\\midrule
+311&26&10&318,464\\
+337&18&7&43,136\\
+347&18&16&22,740,992\\
+491&46&11&1,005,568\\
+643&47&12&2,633,728\\
+659&800516&10&674,816\\
+709&69&11&1,452,032\\
+733&19&12&3,002,368\\
+739&107&11&1,513,472\\
+761\({}^{*}\)&22&14&12,468,224\\
+829&53&14&13,582,336\\
+877&13&12&3,592,192\\\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par
+\medskip
+\noindent\({}^{*}\)The November 2026 catalogue~\cite{update} already gives
+exponent 2 at 761, so this row is not an improvement; it is included as a
+check on the construction. Every other row is compared with the printed
+Table~5. An earlier construction, or a special case of a general theorem,
+could give a smaller exponent than ours at some of these odd parts.
+The 2025 census of \Djokovic{} and Seberry~\cite{ds25} lists skew order
+\(4p\) as undecided at all twelve odd parts; at 761 the census predates
+the catalogue.
+
+\paragraph{What is new.}
+The method is not. Substitution into a dyadic orthogonal design, the
+weight-one block with a zero diagonal and the final conference-matrix
+step are Seberry's~\cite{sk}; the designs are Robinson's~\cite{rs}; the
+blocks come from Paley's quadratic character and from cyclotomic classes.
+Theorem~4 is Seberry's Theorem~3 with one weight fixed at~1, which places
+the design it needs in her list~(A1) of types known to exist. Theorems~2
+and~3 use complex blocks built from the quadratic character of the field
+of order \(p\); we did not find these blocks in her paper, but they are
+built and checked the same way as her real ones. Three
+small tools are ours: the partition criterion~(3), which shows that the
+required designs exist by merging variables of Robinson's design; a
+search for short words that are constant on cosets of a multiplicative
+subgroup, matched to the dyadic weights by repeated halving; and the
+necessary inequality in Section~3. None of these is a new construction
+principle. The new content is the output: the certificates, eleven of
+which lower a printed entry of Table~5, and complete proofs with
+explicit exponents for three prime-power classes. We found no earlier
+construction at these orders. In the classes congruent to 3 modulo 8
+and to 7 modulo 16, the earlier published proofs we found cover only
+members with an extra arithmetic condition, such as \(2p-1\) being a
+prime power~\cite{sz69}; 659 is not one of them. De Launey reported an asymptotic existence theorem
+for skew Hadamard matrices in 2010~\cite[note added in proof]{sm10}, and
+\Djokovic{} and Seberry announced one for prime powers congruent to 3
+modulo 4 or 5 modulo 8 in 2025~\cite{ds25}; as far as we found, neither
+has appeared with a proof.
+
+\section{Substitution into a full orthogonal design}
+
+\begin{sublemma}
+Suppose a full orthogonal design of order \(h\) has weights \(w_i\).
+Assign real square blocks \(X_i\) of order \(m\) to its variables.
+One weight-one block has entries \(0,\pm1\) and one zero in each row and
+column. All other blocks have entries \(\pm1\). If the blocks are pairwise
+amicable, \(X_iX_j\T=X_jX_i\T\), and
+\(\sum_i w_i X_iX_i\T=(mh-1)I_m\), then there is a real skew Hadamard
+matrix of order \(mh\) whenever \(4\mid mh\).
+\end{sublemma}
+\begin{proof}
+Write the design as \(\sum_i x_i A_i\). The coefficient matrices have
+disjoint supports covering the array. They satisfy \(A_iA_i\T=w_i I\)
+and \(A_iA_j\T+A_jA_i\T=0\) for \(i\ne j\).
+Amicability cancels the mixed terms in the Gram of
+\(W=\sum_i A_i\otimes X_i\), so \(WW\T=(mh-1)I\).
+The weight-one coefficient is a signed permutation. Thus a column
+permutation puts the unique zero in each row and column of \(W\) on
+the diagonal. Delsarte, Goethals and Seidel~\cite[Corollary~2.2]{dgs}
+give an equivalent skew conference matrix \(C\). Then \(I+C\) is skew
+Hadamard.
+\end{proof}
+\paragraph{Complex blocks.}
+
+Let \(p\equiv3\pmod4\) be a prime power. Index matrices by the additive group
+of \(\F_p\), and write \(D_{xy}=d(y-x)\) for the matrix of a word \(d\).
+All such matrices commute. Let \(J\) be the all-ones matrix, \(K=J-2I\),
+and \(Q_{xy}=\chi(y-x)\), where \(\chi\) is the quadratic character with
+\(\chi(0)=0\). Then
+\[
+ Q\T=-Q,\qquad QJ=JQ=0,\qquad Q^2=J-pI.
+\]
+Indeed \(\chi(-1)=-1\), and the character sums to zero. For
+\(t\ne0\), the sum of \(\chi(x)\chi(x+t)\) is \(-1\), since
+\(x/(x+t)\) takes every value other than 1 as \(x\) ranges over the field
+except \(-t\). These identities apply over nonprime fields as well.
+
+Use one exceptional matrix \(E=K+\ii Q\) or \(E=J+\ii Q\). Each other matrix has the form
+\(F=(1+\ii)D\), where \(d(x)\in\{1,-1,\ii,-\ii\}\) and
+\(d(-x)=\overline{d(x)}\). Thus \(D\) is Hermitian. Suppose a full
+orthogonal design of order \(h\) supplies weights \(w_F\), with \(w_E=1\).
+If the off-diagonal entries in \(\sum_F w_F FF^*\) vanish, then
+\[
+ \sum_F w_F FF^*=(2ph-1)I_p. \tag{1}
+\]
+The sum includes \(E\). Either choice has squared row norm \(2p-1\), and each full
+matrix has squared row norm \(2p\).
+
+To obtain real blocks, set
+\[
+ \rho(A+\ii B)=\begin{pmatrix}A&-B\\ B&A\end{pmatrix},\qquad
+ U=\operatorname{diag}(R,-R),
+\]
+where \(R\) sends \(x\) to \(-x\). Put \(X_E=\rho(E)U\) and \(X_F=\rho(F)\)
+otherwise. The latter blocks are full sign matrices. The exceptional block
+has one zero per row and column from the diagonal of \(Q\). The signed
+permutation \(U\) preserves its Gram. Full blocks are pairwise amicable,
+meaning \(X_F X_G\T=X_G X_F\T\), since their Hermitian factors commute.
+For each additive-group matrix above, inversion transposes its real and
+imaginary parts. Thus \(U\rho(F)\T=\rho(F)U\), giving \(X_E\T=X_E\) and
+\(X_EX_F\T=\rho(E)\rho(F)U=X_F X_E\T\).
+
+Realification preserves products and adjoints, so (1) gives the lemma's
+Gram identity with \(m=2p\).
+
+\paragraph{Real blocks.}
+On an odd abelian group of order \(p\), let \(L\) be the matrix of an odd
+word with value zero at the origin and signs elsewhere. Use \(LR\) in
+the exceptional slot, where \(R\) acts by inversion. The full blocks
+are the matrices of even sign words. Since \(RLR=L\T\), the block
+\(LR\) is symmetric. The full blocks are symmetric and commute with
+each other, with \(L\), and with \(R\). This proves amicability. Also
+\((LR)(LR)\T=LL\T\), so the lemma with \(m=p\) requires exactly that the
+weighted periodic autocorrelations vanish at all nonzero shifts.
+
+\paragraph{Design weights.}
+
+The crucial design input is Robinson and Seberry~\cite[p.~53, Corollary~14(i)]{rs}.
+In order \(2^t\) the displayed type is
+\[
+ \mathrm{A}:\qquad (1,1,1,1,2,2,4,4,\ldots,2^{t-2},2^{t-2}).
+\]
+They credit part~(i) to Robinson. Seberry~\cite[p.~256]{sk} also lists this
+type as (A). For example, \(t=9\) gives four units and two each of
+\(2,4,\ldots,128\) in order 512, the design used at 659.
+In part~(ii) of the same corollary the type, denoted B below, consists of
+\(1,1,2\) and one copy of each \(2^j,3\cdot2^j\) for \(0\le j\le t-3\).
+
+\section{Certificates for individual orders}
+
+\subsection*{Two quadratic certificates}
+
+For an especially simple substitution, take the following five blocks.
+The last column describes the indicated entries of the individual Gram
+before realification.
+\[
+\begin{array}{lrl}\toprule
+F&w_F&FF^*\text{ off the diagonal}\\\midrule
+E=K+\ii Q&1&(p-5)J-4\ii Q\\
+(1+\ii)J&a&2pJ\\
+(1+\ii)K&b&2(p-4)J\\
+(1+\ii)(I+\ii Q)&c+1&-2J+4\ii Q\\
+(1+\ii)(I-\ii Q)&c&-2J-4\ii Q\\\bottomrule
+\end{array}
+\]
+These identities follow by multiplication using the character identities in Section~2. The difference between the last two weights cancels the \(\ii Q\)
+term. With \(h=2^t\), the weights sum to \(h\) and the \(J\) coefficient
+vanishes precisely when
+\[
+ h=(p-3)/2+(p+1)a+(p-3)b,\qquad 2c=h-2-a-b.\tag{2}
+\]
+Here are two explicit applications.
+\[
+\begin{array}{rrrrrr}\toprule
+p&t&a&b&c&\text{type}\\\midrule
+347&15&65&29&16{,}336&\mathrm A\\
+509203&37&131{,}718&138{,}192&68{,}719{,}341{,}780&\mathrm B\\\bottomrule
+\end{array}
+\]
+Both rows satisfy (2). The following finite prescription gives the partition
+in each row. Start with the five capacities in the weight column above.
+Take the pieces of the specified design type in decreasing order. Place
+each in a bin of largest remaining capacity, settling ties by the order of
+the five blocks. In both rows the residual capacities end at zero. The
+supplement prints all five sums for each row. For example, at 347 the
+weights 65 and 29 receive \(32+32+1\) and \(16+8+4+1\).
+
+This proves the 347 row of Theorem~\ref{thm:table}. The second application
+gives a real skew Hadamard matrix of order \(2^{38}\cdot509203\).
+Cati and Pasechnik~\cite[Theorem~13]{cp} exclude Paley-type Hadamard matrices
+at this odd part for every exponent. Here only the quadratic core comes from
+a finite field. The outer design sets the order.
+
+\subsection*{Five quaternary word certificates}
+
+At 491, 643, 659 and 739, reserve two unit slots of type A for \(E=K+\ii Q\) and
+\(P=(1+\ii)(I+\ii Q)\). Their off-diagonal Grams sum to \((p-7)J\).
+At 311 use \(E=J+\ii Q\) and \(P=(1+\ii)K\). The sum is
+\((p-1)J+2(p-4)J=(3p-9)J\).
+The remaining slots consist of two at each weight \(2^j\), \(0\le j\le t-2\).
+
+In each row below, \(g\) generates \(\F_p^\times\) and \(2d\) divides \(p-1\)
+with odd quotient. A mask \(m\) denotes a word \(d_m\) with \(d_m(0)=1\).
+At \(x=g^u\) take digit \(u\bmod d\) of \(m\) in base four, counting from the
+least significant digit, with leading zeros. Map digits \(0,1,2,3\) to
+\(1,-1,\ii,-\ii\). Conjugate the resulting symbol if \(u\bmod 2d\ge d\).
+Negation then conjugates the word. Use \((1+\ii)D_m\) for its full block.
+
+Each entry \((m,n)\) gives the two words for one weight. Entries run in
+increasing order of weight. A superscript in square brackets denotes
+consecutive repetitions of the same pair.
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrl}\toprule
+\(p\)&\(g\)&\(d\)&Pairs at weights \(1,2,4,\ldots\)\\\midrule
+311&17&5&$(167,246),\ (324,336),\ (352,368),\ (22,23),$\\
+&&&$(740,948),\ (183,230),\ (88,92),\ (750,955)$\\[3pt]
+491&2&7&$(1024,4437),\ (1297,5444),\ (11720,14732),$\\
+&&&$(11123,15970),\ (12147,14946),\ (12014,15291)^{[4]}$\\[3pt]
+643&11&3&$(43,62),\ (33,49),\ (34,51)^{[2]},\ (24,28),$\\
+&&&$(33,49),\ (6,7),\ (46,59)^{[3]}$\\[3pt]
+659&2&7&$(6951,7734),\ (4177,5125),\ (4420,5137),$\\
+&&&$(11160,16092),\ (10458,15519),\ (12014,15291)^{[3]}$\\[3pt]
+739&3&3&$(43,62),\ (36,52),\ (5,16),\ (9,13),\ (42,63)^{[2]},$\\
+&&&$(33,49),\ (36,52),\ (6,7)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+Write \(r_m(z)=\operatorname{Re}\sum_xd_m(x)\overline{d_m(x+z)}\).
+In each displayed pair the words are either conjugates or both real, so
+their imaginary Gram terms cancel. The real correlations satisfy
+\(r_m(-z)=r_m(z)=r_m(g^{2d}z)\). Thus the shifts
+\(z=1,g,\ldots,g^{d-1}\) suffice. Direct summation of the given words yields
+\[
+\begin{array}{c|rrrrr}
+p&311&491&643&659&739\\\hline
+\sum_j 2^j(r_{m_j}(z)+r_{n_j}(z))&-462&-242&-318&-326&-366
+\end{array}
+\]
+at every representative in its column. These values equal \((9-3p)/2\)
+in the first column and \((7-p)/2\) in the other four.
+Multiplication by \(1+\ii\) doubles them, canceling the contribution of
+\(E\) and \(P\). All design slots have been used at their original weights.
+Equation (1) now proves these five rows of Theorem~\ref{thm:table}.
+
+The search accumulated real correlation vectors one dyadic weight at a
+time. At each step it selected a vector of the required coordinatewise
+parity, subtracted it from the residual, and divided by two. The
+checker expands the reported masks and tests all shifts directly.
+
+\subsection*{Six real word certificates}
+
+For an odd prime \(p\), choose a generator \(g\) and an even divisor \(b\)
+of \(p-1\) with odd quotient. Define \(\ell(0)=0\) and
+\(\ell(g^j)=+1\) for \(j\bmod b<b/2\), and \(-1\) otherwise.
+Thus \(\ell(-x)=-\ell(x)\). When \(b=4\) this is the exceptional
+cyclotomic word in Seberry's proof. Larger \(b\) allow the same
+substitution when \(p\equiv1\pmod8\).
+
+The remaining words have \(w_m(0)=1\) and
+\(w_m(g^j)=(-1)^{m_{j\bmod d}}\), where \(m_i\) is bit \(i\) of the
+integer mask \(m\), starting at the least significant bit. In each case
+\(2d\mid p-1\), so every full word is symmetric under negation.
+Use the exceptional circulant times inversion in one unit slot of type A,
+one full word in a second unit slot, and two full words at every weight
+\(2^j\), \(0\le j\le e-2\).
+
+The table gives the singleton mask and the short list of initial mask
+pairs in increasing weight order. The last column gives the pair used
+at every remaining weight. All entries are decimal.
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrrrrll}\toprule
+\(p\)&\(e\)&\(g\)&\(b\)&\(d\)&Singleton&Initial pairs&Tail\\\midrule
+337&7&10&16&8&149&(117,224), (142,169), (38,226), (51,105)&(85,170)\\
+709&11&2&4&6&25&(1,50), (3,4), (9,49), (28,45), (7,7)&(21,42)\\
+733&12&6&4&6&7&(4,41), (1,24), (18,42), (21,42), (20,34), (11,25)&(21,42)\\
+761&14&6&8&4&5&(0,6), (4,12), (7,8), (2,12), (0,6)&(5,10)\\
+829&14&2&4&6&35&(0,9), (33,34), (8,45), (27,36), (2,47)&(21,42)\\
+877&12&2&4&6&7&(17,60), (18,39), (0,42), (7,42)&(21,42)\\\bottomrule
+\end{tabular}
+\end{center}
+Direct integer summation gives zero weighted autocorrelation at every
+nonzero shift in all six rows. The zero shift has value \(p2^e-1\).
+The design substitution therefore gives a real weighing matrix of order
+\(p2^e\) and weight \(p2^e-1\), and conference normalization finishes
+the proof of Theorem~1. The supplement includes every mask, the all-shift
+checker and the search code.
+
+\paragraph{Limits of the search.}
+
+The initial five-block search covered all 19 printed prime rows congruent to
+3 modulo 8. There is also a bound on what any choice of full blocks
+can achieve with \(E=K+\ii Q\). Apply (1) to the constant vector:
+the exceptional summand has eigenvalue \((p-2)^2\), the square of its
+row sum, and every other summand is positive semidefinite. Thus
+\(p2^e-1\ge(p-2)^2\). At 659 this requires \(e\ge10\), which the
+certificate attains. Of the 19 rows, only seven admit a smaller exponent
+under this inequality. Five are in Theorem~\ref{thm:table}. For 107 and 283
+the search using at most seven pairs of opposite multiplicative classes
+found no improvement. Larger searches and different exceptional blocks
+remain possible.
+
+\section{Three prime-power classes}
+
+\subsection*{Odd part congruent to 3 modulo 8}
+
+\begin{theorem}
+Let \(p=8k+3\) be a prime power with \(k\ge1\). Put
+\(L=\lceil\log_2 k\rceil\) and \(u=\ord_{4k+1}(2)\). A real skew Hadamard
+matrix exists at order \(p\,2^{3+L+u}\). For \(p=3\) one may take order 12.
+\end{theorem}
+\begin{proof}
+Put \(B=2^L,\ q=4k+1,\ h=4B2^u\), and set
+\[
+ s=B(2^u-1)/q,\quad d=B-k,\quad a=s+d,\quad b=s-d,\quad c=h/2-s-1.
+\]
+Since \(q\mid 2^u-1\), \(s\) is a positive multiple of \(B\) and
+\(0\le d<B\). All five weights are nonnegative. Indeed \(s<h/(4q)\).
+Now \(h/4=qs+d+k\), which is (2) after substitution, and the five
+weights \(w=(1,a,b,c+1,c)\) sum to \(h\).
+
+It remains to partition type A. For every power of two \(M\) with
+\(2\le M\le h/4\), the source pieces smaller than \(M\) sum to \(2M\).
+Consequently the larger pieces fit if
+\[
+ \sum_i(w_i\bmod M)\le2M \qquad(2\le M\le h/4,\ M\text{ dyadic}).\tag{3}
+\]
+To see sufficiency, process denominations in decreasing order. At scale
+\(M\), the total capacity in whole units of \(M\) is
+\(\sum_i\lfloor w_i/M\rfloor\ge h/M-2\), enough for all pieces of size at
+least \(M\). Each larger piece already placed consumed exactly its size
+divided by \(M\) in these units. Therefore every piece of size \(M\) fits,
+and the unit pieces fill what remains.
+
+If \(M\mid s\), the residues of \(c,c+1\) are \(M-1,0\), and those of
+\(a,b\) sum to 0 or \(M\). Including the singleton gives (3). Otherwise
+\(M>B\). Since \(B\mid s\), the residue \(r=s\bmod M\) lies between
+\(B\) and \(M-B\). The residues of \(a,b\) sum to \(2r\), and those of
+\(c,c+1\) sum to \(2M-2r-1\). Thus (3) holds with equality. The
+substitution gives order \(2ph\), as asserted. For \(p=3\) apply the
+Paley construction to the field of order 11.
+\end{proof}
+
+The theorem guarantees a finite exponent throughout this prime-power
+class. Its exponent can be much larger than the best individual
+certificate. For example it gives 79 at 659. For \(p\equiv7\pmod8\),
+the right side of (2) is 2 modulo 4, which excludes dyadic \(h\ge4\)
+for this choice of blocks.
+
+\paragraph{The cost of the design partition.}
+For comparison, in the \(p=8k+3\) case the scalar equation (2) has
+admissible solutions at logarithmic exponents. Put \(\epsilon=k\bmod2\)
+and set \(a=2i+\epsilon,\ b=2j+\epsilon\). Equation (2) becomes
+\[
+ (2k+1)i+2kj=\big(h/4-k-(4k+1)\epsilon\big)/2.
+\]
+For \(8\mid h\) the right side is integral. Every integer at least
+\(2k(2k-1)\) is a nonnegative combination of \(2k\) and \(2k+1\):
+write it as \(2ku+r\) with \(0\le r<2k\) and \(u\ge r\).
+This gives \(a,b\ge0\) with \(a+b\) even and \(c=(h-2-a-b)/2\ge0\).
+Thus \(h=O(p^2)\) suffices for scalar feasibility. The larger exponent
+in Theorem~2 enters when we guarantee a partition of a specific published
+design. At 347 its formula gives 181, while the explicit partition gives 16.
+
+\subsection*{Odd part congruent to 7 modulo 16}
+
+Use \(E'=J+\ii Q\). Its Gram is \(pI+(p-1)J\), since \(JQ=QJ=0\).
+In the five-block substitution of Section~3 give \(E'\) weight one,
+\((1+\ii)J,(1+\ii)K\) weights \(a,b\), and the two conjugate
+Paley blocks equal weights \(c,c\). The imaginary terms cancel. The
+off-diagonal real terms cancel precisely when
+\[
+ h=(p+1)/2+(p+1)a+(p-3)b,\qquad 2c=h-1-a-b.
+\]
+\begin{theorem}
+For every prime power \(p\equiv7\pmod{16}\) this substitution gives a skew
+Hadamard matrix of order \(2^{n+3}p\). Write \(p=8k-1\).
+One may use any \(n\ge1\) such that \(2^n\ge k\) and
+\(2^{n+1}\equiv1\pmod{2k-1}\), with the congruence vacuous at \(k=1\).
+\end{theorem}
+\begin{proof}
+Here \(k\) is odd. Such \(n\) exist because \(2k-1\) is odd. Take
+\(h=4\cdot2^n,\ a=0,\ b=(2^n-k)/(2k-1)\).
+The congruence and \(2k\equiv1\pmod{2k-1}\) make \(b\) integral.
+It is odd and nonnegative. Substitution yields the displayed equation.
+Type A has two unit pieces in addition to two copies of
+\(1,2,\ldots,2^n\) in powers of two. Give one extra unit to \(E'\)
+and the other to \(K\)'s block. In each copy assign the binary digits of
+\((b-1)/2\) to that same block. The two remainders each sum to \(c\).
+Indeed \(b\le2^n\), so the indicated digits fit. All design
+variables have now been assigned, and (1) finishes the proof.
+\end{proof}
+
+\subsection*{Odd part congruent to 5 modulo 8}
+
+Let \(q\equiv5\pmod8\) be a prime power. Seberry~\cite[pp.~265--266]{sk}
+uses the field's quartic cyclotomic matrices \(L,P,N_0\), with the
+nonnegative parameter \(R=|r|\) from the cyclotomic representation
+\(q=s^2+4r^2\). Here \(R\) is odd. Her exceptional matrix is the skew
+zero-diagonal \(L\) multiplied by the inversion permutation. The full
+blocks are \(J,K,P,N_0\). Her calculation gives skew order \(hq\)
+whenever a dyadic design has weights \((1,a,b,c,c+R)\) satisfying
+\[
+ h=(q+1)a+(q-3)b=1+a+b+2c+R.
+\]
+Her sufficient bound on \(h\) ensures scalar solvability. With explicit
+weights, the displayed identity and the actual design suffice.
+
+\begin{theorem}
+Put \(m=(q-3)/2\). For \(q>5\), take \(u=\ord_m(2)\). For \(q=5\),
+take \(u=1\). Seberry's construction gives a skew Hadamard matrix of
+order \(2^{u+2}q\).
+\end{theorem}
+\begin{proof}
+Set \(h=4\cdot2^u,\ v=(2^u-1)/m,\ a=1,\ b=2v-1\) and
+\(c=(h-2-b-R)/2\). Then \(v\) is a positive integer and \(b,R\) are
+odd. The equality \((q+1)+(q-3)(2v-1)=4+4mv=h\) proves the scalar
+identity. Since \(v\le2^u-1,\ 2^u\ge(q-1)/2\) and \(R<\sqrt q\),
+we have \(c>0\). The design is now of type \((1,1,b,c,c+R)\).
+Seberry explicitly lists every such type in (A1) on printed
+page~257~\cite{sk}. This discharges the design hypothesis in her
+substitution at the displayed exponent.
+\end{proof}
+
+For two smaller exponents, use individually chosen weights and a type A
+partition. The table fixes a primitive root \(g\) and its cyclotomic
+classes \(C_j=\{g^{4i+j}\}\) for each prime.
+\[
+\begin{array}{rrrrrrrr}\toprule
+q&g&R&\log_2 h&a&b&c&c+R\\\midrule
+709&355&11&18&231&139&130881&130892\\
+829&2&5&17&141&17&65454&65459\\\bottomrule
+\end{array}
+\]
+The words for \(L,N_0,P\) equal \(+1\) on \(C_0\cup C_1,\ C_0\cup C_2,\)
+and \(C_1\cup C_3\), respectively, and \(-1\) on the other nonzero
+field elements. Their values at zero are \(0,-1,-1\).
+The supplement checks the dyadic partitions and the full weighted
+Gram at every shift. The real words in Section~3 give the smaller exponents in Theorem~1.
+
+\section{Relation to Seberry's 1978 constructions}
+
+In Theorem~2 of her 1978 paper~\cite[pp.~263--265]{sk}, Seberry treats
+a prime \(p=(q+1)/2\) with \(q\equiv5\pmod8\) a prime power. Her printed
+argument uses the coin equation \((p+1)a+(p-3)b=2^t\), a design
+with two unit slots, and the conference equivalence theorem.
+Her Theorem~3~\cite[pp.~265--266]{sk} treats \(q=s^2+4r^2\equiv5\pmod8\)
+under a design-existence hypothesis of type \((1,a,b,c,c+|r|)\).
+Our first five weights have precisely this form with gap one.
+We use the quadratic character of the field of order \(p\) itself and
+prove the required design exists by partitioning Robinson's type A.
+The classical ordinary-Hadamard asymptotic constructions of Seberry
+Wallis~\cite{sw}, Craigen~\cite{cr} and Livinskyi~\cite{li} provide
+the broader background for the dyadic sequence method.
+
+To check the substitution on printed page~264, put \(h=2^t\).
+In Seberry's notation the two unit blocks satisfy \(GG\T+SS\T=qI\).
+The blocks \(J,K\) contribute \(pa+(p-4)b\) to the coefficient
+of \(J\), and \(BB\T=(p+1)I-J\) has weight \(h-2-a-b\).
+The coefficient is therefore
+\[
+ (p+1)a+(p-3)b-h+2.
+\]
+Her printed equation leaves \(2J\) off the diagonal. Since
+\(p=(q+1)/2\equiv3\pmod4\), both coefficients of \(a,b\) are multiples
+of four. Vanishing would require their linear combination to equal
+\(h-2\equiv2\pmod4\) for \(4\mid h\). Hence no integer choice of these
+two weights can repair the displayed substitution.
+
+Szekeres~\cite[p.~277, Theorem~6]{sz69} gives skew order \(2(q+1)=4p\)
+for every prime power \(q\equiv5\pmod8\). Blatt and Szekeres restate
+the difference-set construction~\cite[pp.~1319--1320, Theorems~1--2]{bs}.
+Skew doubling gives every exponent \(t\ge2\). Seberry lists this order
+in Summary~2, entry SIII, of the 1978 paper~\cite[p.~260]{sk}, as do
+Seberry and Yamada beside their Theorem~7.4~\cite[p.~497]{sy92}.
+The 1978 theorem states a sufficient lower threshold on \(t\). The 1992
+survey and the 2020 book state an upper bound on an attainable exponent,
+\(t\le\lfloor2\log_2(p-2)\rfloor\). Theorem~11.10 closes the book's
+Chapter~11 with the statement and citations~\cite[p.~244]{sy20}.
+For \(p\ge7\), the order at exponent two and its doublings imply both formulations.
+At \(p=3,q=5\) the logarithmic expression is zero, whereas the first
+skew Hadamard order with odd part three is 12.
+
+\section{Relation to the 2025 announcement}
+
+The HADAMARD 2025 abstract by \Djokovic{} and Seberry, which credits joint
+work with Amin Bahmanian, announces asymptotic skew existence for prime
+powers congruent to 3 modulo 4 and for those congruent to 5 modulo
+8~\cite[p.~24]{ds25}. The first class contains the odd parts of
+Theorems~2 and~3, and the second contains those of Theorem~4. The abstract
+gives no exponent formula. The accompanying census manuscript concerns
+orders \(4v\) for odd \(v<2500\) and does not contain the asymptotic
+theorem. Our contribution here is the explicit
+bounds and their proofs. We make no priority claim for class-level existence.
+
+Cati and Pasechnik obtained the 659 entry by Paley's construction.
+The November 2026 report~\cite{update} lists twelve reductions. Its
+catalogue has 122 distinct orders. Of the 128 orders from exponent two
+through our bound at each odd part, only \(3044=4\cdot761\) occurs there.
+
+\paragraph{Role of AI.}
+AI assisted with the construction, search, derivations, verification,
+literature review and writing under the author's direction. Separate AI
+reviews checked the finite certificates and the prime-power argument.
+Independent expert peer review remains outstanding.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{cp} M. Cati and D. V. Pasechnik, \emph{A database of constructions of Hadamard matrices}, \href{https://arxiv.org/abs/2411.18897v2}{arXiv:2411.18897v2} (2025).
+\bibitem{cr} R. Craigen, \href{https://doi.org/10.1016/0097-3165(95)90002-0}{Signed groups, sequences, and the asymptotic existence of Hadamard matrices}, \emph{J. Combin. Theory Ser. A} \textbf{71} (1995), 241--254.
+\bibitem{dgs} P. Delsarte, J. M. Goethals and J. J. Seidel, \href{https://doi.org/10.4153/CJM-1971-091-X}{Orthogonal matrices with zero diagonal. II}, \emph{Canad. J. Math.} \textbf{23} (1971), 816--832.
+\bibitem{ds25} D. \v{Z}. \Djokovic{} and J. Seberry, \href{https://us.ticmeet.com/assets/archivos/d6f1d9b8-d39f-4888-925a-7eb81c4905cc/Book_of_abstracts.pdf\#page=29}{Census of symmetric and skew Hadamard matrices of order \(4v\) for odd \(v<2500\)}, HADAMARD 2025, Seville, book of abstracts, p.~24, with the \href{https://us.ticmeet.com/assets/archivos/d6f1d9b8-d39f-4888-925a-7eb81c4905cc/jenni-paper.pdf}{conference manuscript}.
+\bibitem{li} I. Livinskyi, \href{https://hdl.handle.net/1993/8915}{\emph{Asymptotic existence of Hadamard matrices}}, M.Sc. thesis, University of Manitoba, 2012, Chapters~3--5.
+\bibitem{rs} P. J. Robinson and J. Seberry, \href{https://documents.uow.edu.au/~jennie/WEBPDF/060_1977.pdf}{Orthogonal designs in powers of two}, \emph{Ars Combin.} \textbf{4} (1977), 43--57.
+\bibitem{sw} J. Seberry Wallis, \href{https://doi.org/10.1016/0097-3165(76)90062-5}{On the existence of Hadamard matrices}, \emph{J. Combin. Theory Ser. A} \textbf{21} (1976), 188--195.
+\bibitem{sk} J. Seberry, \href{https://documents.uow.edu.au/~jennie/WEBPDF/066_1978.pdf}{On skew Hadamard matrices}, \emph{Ars Combin.} \textbf{6} (1978), 255--276.
+\bibitem{update} Generalised Superintelligence, \href{https://generalised.si/research/skew-symmetric-hadamard}{Skew and symmetric Hadamard matrices}, November 2026, with \href{https://github.com/vatskishan03/Hadamard/tree/d885022144ba6bf4efa8315e14871a3736947527/skew}{accompanying construction catalogue}.
+
+\bibitem{sz69} G. Szekeres, \href{https://doi.org/10.5169/seals-43227}{Tournaments and Hadamard matrices}, \emph{L'Enseignement Math\'ematique} (2) \textbf{15} (1969), 269--278.
+\bibitem{bs} D. Blatt and G. Szekeres, \href{https://doi.org/10.4153/CJM-1969-144-2}{A skew Hadamard matrix of order 52}, \emph{Canad. J. Math.} \textbf{21} (1969), 1319--1322.
+\bibitem{sm10} J. Seberry and M. Mitrouli, \href{https://documents.uow.edu.au/~jennie/WEB/WEB10/CCDS-56.pdf}{Some remarks on Hadamard matrices}, \emph{Cryptogr. Commun.} \textbf{2} (2010), 293--306.
+\bibitem{sy92} J. Seberry and M. Yamada, \href{https://documents.uow.edu.au/~jennie/WEBPDF/175_1992.pdf\#page=69}{Hadamard matrices, sequences, and block designs}, in \emph{Contemporary Design Theory: A Collection of Surveys}, Wiley, 1992, 431--560.
+\bibitem{sy20} J. Seberry and M. Yamada, \href{https://doi.org/10.1002/9781119520252.ch11}{Asymptotic existence of Hadamard matrices}, in \emph{Hadamard Matrices: Constructions Using Number Theory and Algebra}, Wiley, 2020, Chapter~11.
+
+\end{thebibliography}
+\end{document}
