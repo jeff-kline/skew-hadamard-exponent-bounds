@@ -1,4 +1,4 @@
-# Explicit exponent bounds for skew Hadamard matrices
+# Explicit exponent bounds for skew Hadamard matrices with prime-power odd part
 
 Jeffery Kline
 
