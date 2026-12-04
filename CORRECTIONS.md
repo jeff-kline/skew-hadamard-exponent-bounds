@@ -1,6 +1,6 @@
 # Corrections and version history
 
-The first release is in preparation. The paper, certificates, checker and search code are included together, so a reported discrepancy can name the theorem, the odd part or the certificate it concerns. Corrections to an archived edition will be dated here and linked to the affected version.
+Version 0.1.0 was released on 3 December 2026. The post-archive update adds the DOI to the reading copy and records admission. [Archived edition](https://doi.org/10.5281/zenodo.24814637) The paper, certificates, checker and search code are included together, so a reported discrepancy can name the theorem, the odd part or the certificate it concerns. Corrections to an archived edition will be dated here and linked to the affected version.
 
 After publication, substantive revisions receive a new version linked to the original archive. An error affecting a theorem or a certificate will be identified by statement and affected versions, with a corrected proof or a withdrawal notice.
 

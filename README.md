@@ -1,8 +1,12 @@
 # Explicit exponent bounds for skew Hadamard matrices with prime-power odd part
 
-Jeffery Kline · Local release candidate v0.1.0 · 3 December 2026
+Jeffery Kline
 
-This version has not been released, and no DOI has been assigned. Independent expert review is pending.
+**Status: version 0.1.0 admitted 2026-12-03.** The archive has been verified. Independent expert review is pending.
+
+[![Version DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24814637.svg)](https://doi.org/10.5281/zenodo.24814637)
+
+[Release v0.1.0](https://github.com/jeff-kline/skew-hadamard-exponent-bounds/releases/tag/v0.1.0) · [All versions](https://doi.org/10.5281/zenodo.24814636) · [Site entry](https://jeff-kline.github.io/#project-skew-hadamard-exponent-bounds)
 
 [Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Prior-work record](prior-work.md)
 
@@ -94,6 +98,10 @@ The words search takes the prime, the number of pairs of opposite multiplicative
 ## Rebuild the paper
 
 Run `make paper` with pdfLaTeX. The build uses a fixed timestamp and fails on undefined references or overfull boxes.
+
+## Citation
+
+Jeffery Kline, *Explicit exponent bounds for skew Hadamard matrices with prime-power odd part*, version 0.1.0, [doi:10.5281/zenodo.24814637](https://doi.org/10.5281/zenodo.24814637). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
 ## License
 

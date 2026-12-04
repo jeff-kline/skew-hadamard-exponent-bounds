@@ -3,6 +3,15 @@ message: "Please cite Jeffery Kline's paper when using its certificates or verif
 title: "Explicit exponent bounds for skew Hadamard matrices with prime-power odd part"
 type: software
 version: 0.1.0
+date-released: 2026-12-03
+doi: "10.5281/zenodo.24814637"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24814637"
+    description: "Version 0.1.0"
+  - type: doi
+    value: "10.5281/zenodo.24814636"
+    description: "All versions"
 repository-code: "https://github.com/jeff-kline/skew-hadamard-exponent-bounds"
 authors:
   - family-names: Kline

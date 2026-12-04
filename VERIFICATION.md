@@ -13,4 +13,6 @@ The second command rebuilds the ten-page PDF from TeX with fixed time settings. 
 
 The searches that found the certificates are optional and are described in the [README](README.md#reproduce-the-search). A capped or exhausted search pass applies only to the choices it tested.
 
-The local candidate used Ruby 2.6.10, Apple clang 21.0.0 for the C++17 search programs, GNU Make 3.81 and pdfTeX 1.40.22 (TeX Live 2021). Another TeX installation may build a PDF that differs in bytes. The [SHA-256 manifest](MANIFEST.sha256) pins every tracked file. From a clean extraction, run `shasum -a 256 -c MANIFEST.sha256` after rebuilding to confirm that the regenerated PDF matches the frozen copy.
+The archived edition used Ruby 2.6.10, Apple clang 21.0.0 for the C++17 search programs, GNU Make 3.81 and pdfTeX 1.40.22 (TeX Live 2021). Another TeX installation may build a PDF that differs in bytes. The [SHA-256 manifest](MANIFEST.sha256) pins every tracked file. From a clean extraction, run `shasum -a 256 -c MANIFEST.sha256` after rebuilding to confirm that the regenerated PDF matches the copy in that checkout. The tagged PDF has SHA-256 `87b7958cdff563bc7337c32be4ea712a77253de335bb7abcde14a5ec1909f25a`.
+
+The postpublication reading copy adds the version DOI on the title page. Its SHA-256 is `05fa4dd33b93a9a3e518949a2a5cb2870fbbaa2a7068bd20e5af0d20d445f8b6`. The archive comparison and its checksums are recorded in the [admission record](ADMISSION.md).
