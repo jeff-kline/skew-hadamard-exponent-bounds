@@ -21,7 +21,7 @@
 
 \title{\vspace{-1.2cm}Explicit exponent bounds for skew Hadamard\\matrices with prime-power odd part}
 \author{Jeffery Kline}
-\date{Version 0.1.0, December 3, 2026\quad\small\href{https://doi.org/10.5281/zenodo.24814637}{doi:10.5281/zenodo.24814637}}
+\date{Version 0.1.1, December 9, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -34,8 +34,9 @@ Cati and Pasechnik records, for odd \(p\), the least exponent \(e\) known
 to them. We lower nine of its entries, each with a certificate that can
 be checked exactly. At \(p=659\) the exponent falls from 800516 to 10,
 giving a matrix of order 674,816, and with the exceptional block used
-there no smaller exponent is possible. At \(p=337\) it falls from 18
-to 7. The construction is Seberry's 1978 method: blocks built from a
+there no smaller exponent is possible. At \(p=337\) the table's 18
+falls to 7, but Russo and Vincent~\cite{rv} had already reached
+exponent 3 there. The construction is Seberry's 1978 method: blocks built from a
 finite field are substituted into an orthogonal design whose order is a
 power of two, and the certificates were found by computer search. One
 class theorem specializes her Theorem~3; the other two use complex blocks
@@ -86,7 +87,7 @@ A real skew Hadamard matrix exists at each of the nine orders in the last column
 \begin{tabular}{rrrr}\toprule
 Odd part \(p\)& Table~5 exponent & Exponent here & Order\\\midrule
 311&26&10&318,464\\
-337&18&7&43,136\\
+337&18&7\rlap{$^*$}&43,136\\
 347&18&16&22,740,992\\
 491&46&11&1,005,568\\
 643&47&12&2,633,728\\
@@ -95,12 +96,15 @@ Odd part \(p\)& Table~5 exponent & Exponent here & Order\\\midrule
 733&19&12&3,002,368\\
 739&107&11&1,513,472\\\bottomrule
 \end{tabular}
+
+\smallskip\small $^*$Russo and Vincent~\cite{rv} constructed order \(2696=2^3\cdot337\) earlier.
 \end{center}
 \end{minipage}\par
 \medskip
 \noindent Each row of Theorem~\ref{thm:table} lowers the exponent printed in Table~5. We compared
 the rows with the published skew families we could find, and none gives a
-smaller exponent at these odd parts. The same method also works at 761,
+smaller exponent at these odd parts except 337, where Russo and
+Vincent's order \(2696=2^3\cdot337\) gives exponent 3~\cite{rv}. The same method also works at 761,
 829 and 877, with exponents 14, 14 and 12 (Section~3), but earlier
 constructions do better there. The November 2026 catalogue~\cite{update}
 gives exponent 2 at 761. Wallis and Whiteman's skew order \(4(q+1)\) for
@@ -129,7 +133,12 @@ Section~3 shows that exponent 10 is the least possible at 659 for the
 exceptional block used there. None of these is a new construction
 principle; the contribution is the explicit certificates and exponents
 they produce. The nine exponents in Theorem~1 are below those printed
-in Table~5 and, as far as we found, below every earlier construction.
+in Table~5. Eight of them are, as far as we found, below every earlier
+construction. At 337 Russo and Vincent~\cite{rv} constructed order
+\(2696=2^3\cdot337\) on November 25, 2026; the December 2026 survey of \Djokovic{}, Kotsireas,
+Kumar, \'O Cath\'ain and Seberry~\cite{dkkos} records exponent 3 there,
+credited to them, and the exponents given here at the other eight odd
+parts.
 In the classes congruent to 3 modulo 8
 and to 7 modulo 16, the earlier published proofs we found cover only
 members with an extra arithmetic condition, such as \(2p-1\) being a
@@ -599,6 +608,16 @@ expert peer review, and no independent human expert has examined the
 proofs. The release repository records the sources, the reviews and their
 dispositions.
 
+\section*{Correction (December 9, 2026)}
+Version 0.1.0 of this paper (December 3, 2026) said that each of the nine
+exponents in Theorem~1 was, as far as we found, below every earlier
+construction. At 337 that was wrong. Russo and Vincent~\cite{rv} had
+constructed a skew Hadamard matrix of order \(2696=2^3\cdot337\),
+exponent 3, on November 25, 2026, eight days earlier. We are correcting the
+record: the least known exponent at 337 is theirs, and our row for 337
+improves only the printed Table~5 entry. The certificate for 337 remains a
+valid proof of exponent 7, and the other eight rows are unchanged.
+
 \begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}
 \bibitem{cp} M. Cati and D. V. Pasechnik, \emph{A database of constructions of Hadamard matrices}, preprint, \href{https://arxiv.org/abs/2411.18897v2}{arXiv:2411.18897v2} (2025).
 \bibitem{cr} R. Craigen, \href{https://doi.org/10.1016/0097-3165(95)90002-0}{Signed groups, sequences, and the asymptotic existence of Hadamard matrices}, \emph{J. Combin. Theory Ser. A} \textbf{71} (1995), 241--254.
@@ -611,6 +630,8 @@ dispositions.
 \bibitem{ww72} J. Seberry Wallis and A. L. Whiteman, \href{https://doi.org/10.1017/S0004972700044993}{Some classes of Hadamard matrices with constant diagonal}, \emph{Bull. Austral. Math. Soc.} \textbf{7} (1972), 233--249.
 \bibitem{update} Generalised Superintelligence, \href{https://generalised.si/research/skew-symmetric-hadamard}{Skew and symmetric Hadamard matrices}, November 2026, with \href{https://github.com/vatskishan03/Hadamard/tree/d885022144ba6bf4efa8315e14871a3736947527/skew}{accompanying construction catalogue}.
 
+\bibitem{rv} V. Russo and T. Vincent, \href{https://hadamards.com}{Hunting Hadamards}, \url{https://hadamards.com} (2026); skew Hadamard matrix of order 2696 in \href{https://github.com/vxvware/goethals-seidel-challenge/commit/b25005bfc88a1de4f0a527f0d964723c3965465e}{\nolinkurl{github.com/vxvware/goethals-seidel-challenge}, commit b25005b} (November 25, 2026).
+\bibitem{dkkos} D. \v{Z}. \Djokovic{}, I. S. Kotsireas, K. Kumar, P. \'O Cath\'ain and J. Seberry, \href{https://arxiv.org/abs/2612.12658}{Skew and symmetric Hadamard matrices}, preprint, arXiv:2612.12658 (2026), Table~6 and reference~[71].
 \bibitem{sz69} G. Szekeres, \href{https://doi.org/10.5169/seals-43227}{Tournaments and Hadamard matrices}, \emph{L'Enseignement Math\'ematique} (2) \textbf{15} (1969), 269--278.
 \bibitem{sm10} J. Seberry and M. Mitrouli, \href{https://doi.org/10.1007/s12095-010-0036-9}{Some remarks on Hadamard matrices}, \emph{Cryptogr. Commun.} \textbf{2} (2010), 293--306 (\href{https://documents.uow.edu.au/~jennie/WEB/WEB10/CCDS-56.pdf}{author manuscript}).
 \bibitem{sy92} J. Seberry and M. Yamada, \href{https://documents.uow.edu.au/~jennie/WEBPDF/175_1992.pdf\#page=69}{Hadamard matrices, sequences, and block designs}, in J. H. Dinitz and D. R. Stinson (eds.), \emph{Contemporary Design Theory: A Collection of Surveys}, Wiley, 1992, 431--560.

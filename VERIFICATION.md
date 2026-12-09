@@ -16,3 +16,7 @@ The searches that found the certificates are optional and are described in the [
 The archived edition used Ruby 2.6.10, Apple clang 21.0.0 for the C++17 search programs, GNU Make 3.81 and pdfTeX 1.40.22 (TeX Live 2021). Another TeX installation may build a PDF that differs in bytes. The [SHA-256 manifest](MANIFEST.sha256) pins every tracked file. From a clean extraction, run `shasum -a 256 -c MANIFEST.sha256` after rebuilding to confirm that the regenerated PDF matches the copy in that checkout. The tagged PDF has SHA-256 `87b7958cdff563bc7337c32be4ea712a77253de335bb7abcde14a5ec1909f25a`.
 
 The postpublication reading copy adds the version DOI on the title page. Its SHA-256 is `05fa4dd33b93a9a3e518949a2a5cb2870fbbaa2a7068bd20e5af0d20d445f8b6`. The archive comparison and its checksums are recorded in the [admission record](ADMISSION.md).
+
+## Version 0.1.1 candidate
+
+Version 0.1.1 changes the paper's credit at odd part 337 and no certificate. On 2026-12-09 `make verify` printed "check.txt reproduced". `make paper` builds the reading copy deterministically with SHA-256 `55a464e30c5a196143a08929646cdf93a14e4e8023749817fe4157077cc4331f`. The version 0.1.0 archive and its checksums are recorded in the [admission record](ADMISSION.md).

@@ -1,6 +1,20 @@
 # Admission record
 
-**Current verdict: ADMITTED.** Version 0.1.0, 3 December 2026 (Chicago). Jeffery Kline. Prepared under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html).
+Current verdict: ADMITTED for version 0.1.0. Version 0.1.1 is a release candidate and is not yet admitted.
+
+## Version 0.1.1 candidate (2026-12-09)
+
+Version 0.1.1 corrects the credit at odd part 337, where Russo and Vincent constructed order 2696, exponent 3, on 2026-11-25, eight days before version 0.1.0. No theorem, proof or certificate changed.
+
+| Gate | Status | Evidence |
+|---|---|---|
+| P1, historical credit | PASS for the corrected statement | Russo and Vincent's commit b25005b (2026-11-25) gives order 2696; the survey arXiv:2612.12658 records exponent 3 at 337 and credits it to them (reference [71]), and records the exponents given here at the other eight odd parts. |
+| A1, claims and evidence | PASS, pending the candidate audit | Abstract, table in Theorem 1, the comparison after it, *What is new*, the end-of-paper correction, README and CORRECTIONS.md give the same credit. |
+| R1, reproduction | PASS, pending tag and archive | `make verify` reproduces the recorded output; the PDF hash is in [VERIFICATION.md](VERIFICATION.md). |
+
+## Version 0.1.0
+
+**Verdict: ADMITTED.** Version 0.1.0, 3 December 2026 (Chicago). Jeffery Kline. Prepared under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html).
 
 | Gate | State | Evidence |
 | --- | --- | --- |

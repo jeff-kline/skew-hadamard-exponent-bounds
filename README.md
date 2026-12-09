@@ -2,11 +2,9 @@
 
 Jeffery Kline
 
-**Status: version 0.1.0 admitted 2026-12-03.** The archive has been verified. Independent expert review is pending.
+**Status: version 0.1.1 candidate.** It corrects the credit at odd part 337. Version 0.1.0 was admitted 2026-12-03. Independent expert review is pending.
 
-[![Version DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24814637.svg)](https://doi.org/10.5281/zenodo.24814637)
-
-[Release v0.1.0](https://github.com/jeff-kline/skew-hadamard-exponent-bounds/releases/tag/v0.1.0) · [All versions](https://doi.org/10.5281/zenodo.24814636) · [Site entry](https://jeff-kline.github.io/#project-skew-hadamard-exponent-bounds)
+[Version 0.1.0 release](https://github.com/jeff-kline/skew-hadamard-exponent-bounds/releases/tag/v0.1.0) · [Version 0.1.0 DOI](https://doi.org/10.5281/zenodo.24814637) · [All versions](https://doi.org/10.5281/zenodo.24814636) · [Site entry](https://jeff-kline.github.io/#project-skew-hadamard-exponent-bounds)
 
 [Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Prior-work record](prior-work.md)
 
@@ -14,12 +12,12 @@ Jeffery Kline
 
 A skew Hadamard matrix is a square matrix of $\pm1$ entries with orthogonal rows, in which every diagonal entry is $1$ and every other entry is the negative of its mirror image across the diagonal. In 1978 Seberry conjectured that every odd number $p$ is the odd part of the order of such a matrix, so that some order $2^e p$ occurs. Table 5 of Cati and Pasechnik records, for odd $p$, the least exponent $e$ known to them.
 
-The paper lowers nine of those entries, each with a certificate that can be checked exactly. At $p=659$ the exponent falls from 800516 to 10, giving a matrix of order 674,816, and with the exceptional block used there no smaller exponent is possible. At $p=337$ it falls from 18 to 7. The construction is Seberry's 1978 method: blocks built from a finite field are substituted into an orthogonal design whose order is a power of two, and the certificates were found by computer search. The same method gives explicit exponents for every prime power congruent to 3 or 5 modulo 8 or to 7 modulo 16. At the prime 509203 the general formula gives exponent 42451, and a separate choice of design weights gives 38.
+The paper lowers nine of those entries, each with a certificate that can be checked exactly. At $p=659$ the exponent falls from 800516 to 10, giving a matrix of order 674,816, and with the exceptional block used there no smaller exponent is possible. At $p=337$ the table's 18 falls to 7, but [Russo and Vincent](https://github.com/vxvware/goethals-seidel-challenge/commit/b25005bfc88a1de4f0a527f0d964723c3965465e) had already reached exponent 3 there. The construction is Seberry's 1978 method: blocks built from a finite field are substituted into an orthogonal design whose order is a power of two, and the certificates were found by computer search. The same method gives explicit exponents for every prime power congruent to 3 or 5 modulo 8 or to 7 modulo 16. At the prime 509203 the general formula gives exponent 42451, and a separate choice of design weights gives 38.
 
 | Odd part $p$ | Table 5 exponent | Exponent here | Order |
 |---:|---:|---:|---:|
 | 311 | 26 | 10 | 318,464 |
-| 337 | 18 | 7 | 43,136 |
+| 337 | 18 | 7\* | 43,136 |
 | 347 | 18 | 16 | 22,740,992 |
 | 491 | 46 | 11 | 1,005,568 |
 | 643 | 47 | 12 | 2,633,728 |
@@ -28,7 +26,9 @@ The paper lowers nine of those entries, each with a certificate that can be chec
 | 733 | 19 | 12 | 3,002,368 |
 | 739 | 107 | 11 | 1,513,472 |
 
-Each row lowers the exponent printed in Table 5. We compared the rows with the published skew families we could find, and none gives a smaller exponent at these odd parts. The same method also works at 761, 829 and 877, with exponents 14, 14 and 12, but earlier constructions do better there: a November 2026 catalogue gives exponent 2 at 761, and the 1972 construction of Wallis and Whiteman gives exponent 3 at 829 and 877. Table 5 does not include that family. The paper keeps these three certificates as checks on the method.
+\* [Russo and Vincent](https://github.com/vxvware/goethals-seidel-challenge/commit/b25005bfc88a1de4f0a527f0d964723c3965465e) constructed order $2696=2^3\cdot 337$ earlier.
+
+Each row lowers the exponent printed in Table 5. We compared the rows with the published skew families we could find, and none gives a smaller exponent at these odd parts except 337, where Russo and Vincent's order $2696=2^3\cdot 337$ gives exponent 3. The same method also works at 761, 829 and 877, with exponents 14, 14 and 12, but earlier constructions do better there: a November 2026 catalogue gives exponent 2 at 761, and the 1972 construction of Wallis and Whiteman gives exponent 3 at 829 and 877. Table 5 does not include that family. The paper keeps these three certificates as checks on the method.
 
 ## What is new
 
@@ -36,7 +36,7 @@ Seberry built skew Hadamard matrices with a prescribed odd part by substituting 
 
 New in this paper:
 
-- **Nine lower entries in Table 5 (principal result).** A skew Hadamard matrix of order $2^e p$ exists for the nine pairs $(p,e)$ in the table, each lower than the printed exponent and, as far as we found, lower than any earlier construction. Each is proved by an exact certificate. At $p=659$ the exponent is 10, against 800516 in the table. For the exceptional block used there, the inequality $p\cdot2^e-1\ge(p-2)^2$ shows that 10 is the least possible.
+- **Nine lower entries in Table 5 (principal result).** A skew Hadamard matrix of order $2^e p$ exists for the nine pairs $(p,e)$ in the table, each lower than the printed exponent. Eight of them are, as far as we found, lower than any earlier construction; at 337 Russo and Vincent's earlier order 2696 gives exponent 3. Each is proved by an exact certificate. At $p=659$ the exponent is 10, against 800516 in the table. For the exceptional block used there, the inequality $p\cdot2^e-1\ge(p-2)^2$ shows that 10 is the least possible.
 - **Explicit exponents for three prime-power classes.** If $p=8k+3$ is a prime power with $k\ge1$, a skew Hadamard matrix of order $p\cdot2^{3+L+u}$ exists, where $L=\lceil\log_2 k\rceil$ and $u$ is the multiplicative order of 2 modulo $4k+1$. The paper gives similar explicit exponents for prime powers congruent to 7 modulo 16 and to 5 modulo 8. At 509203 this formula gives exponent 42451, while a separate choice of design weights gives 38.
 - **Three small tools.** The paper gives a criterion showing that the required design weights fit inside Robinson's design. It also gives a search for short sequences that are constant on cosets of a multiplicative subgroup, and the necessary inequality above.
 
@@ -101,8 +101,12 @@ Run `make paper` with pdfLaTeX. The build uses a fixed timestamp and fails on un
 
 ## Citation
 
-Jeffery Kline, *Explicit exponent bounds for skew Hadamard matrices with prime-power odd part*, version 0.1.0, [doi:10.5281/zenodo.24814637](https://doi.org/10.5281/zenodo.24814637). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
+Jeffery Kline, *Explicit exponent bounds for skew Hadamard matrices with prime-power odd part*, version 0.1.1. See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
 ## License
 
 GPL-3.0-only. See [LICENSE](LICENSE).
+
+## Correction (2026-12-09)
+
+Version 0.1.0 (3 December 2026) said that each of the nine exponents was, as far as we found, lower than any earlier construction. At 337 that was wrong. [Russo and Vincent](https://github.com/vxvware/goethals-seidel-challenge/commit/b25005bfc88a1de4f0a527f0d964723c3965465e) had constructed a skew Hadamard matrix of order $2696=2^3\cdot 337$, exponent 3, on 25 November 2026, eight days earlier. We are correcting the record: the least known exponent at 337 is theirs, and our row for 337 improves only the printed Table 5 entry. The certificate for 337 remains a valid proof of exponent 7, and the other eight rows are unchanged. [Corrections and versions](CORRECTIONS.md)
