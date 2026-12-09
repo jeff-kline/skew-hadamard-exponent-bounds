@@ -19,4 +19,4 @@ The postpublication reading copy adds the version DOI on the title page. Its SHA
 
 ## Version 0.1.1 candidate
 
-Version 0.1.1 changes the paper's credit at odd part 337 and no certificate. On 2026-12-09 `make verify` printed "check.txt reproduced". `make paper` builds the reading copy deterministically with SHA-256 `55a464e30c5a196143a08929646cdf93a14e4e8023749817fe4157077cc4331f`. The version 0.1.0 archive and its checksums are recorded in the [admission record](ADMISSION.md).
+Version 0.1.1 changes the paper's credit at odd part 337 and no certificate. On 2026-12-09 `make verify` printed "check.txt reproduced". `make paper` builds the reading copy deterministically with SHA-256 `7ea54b336546e5c9a327e6b459f0e036753630855be57339190ae7cecad6da6b`. The version 0.1.0 archive and its checksums are recorded in the [admission record](ADMISSION.md).
