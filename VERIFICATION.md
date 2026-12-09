@@ -17,6 +17,16 @@ The archived edition used Ruby 2.6.10, Apple clang 21.0.0 for the C++17 search p
 
 The postpublication reading copy adds the version DOI on the title page. Its SHA-256 is `05fa4dd33b93a9a3e518949a2a5cb2870fbbaa2a7068bd20e5af0d20d445f8b6`. The archive comparison and its checksums are recorded in the [admission record](ADMISSION.md).
 
-## Version 0.1.1 candidate
+## Version 0.1.1
 
 Version 0.1.1 changes the paper's credit at odd part 337 and no certificate. On 2026-12-09 `make verify` printed "check.txt reproduced". `make paper` builds the reading copy deterministically with SHA-256 `7ea54b336546e5c9a327e6b459f0e036753630855be57339190ae7cecad6da6b`. The version 0.1.0 archive and its checksums are recorded in the [admission record](ADMISSION.md).
+
+## Version 0.1.1 archive
+
+The annotated tag fixes commit `b245c0528bba1b01a3999ce5b89c1102c0385ab5`. Two downloads of the GitHub tag ZIP and the Zenodo deposit were byte-identical. [GitHub release](https://github.com/jeff-kline/skew-hadamard-exponent-bounds/releases/tag/v0.1.1) · [Zenodo record](https://doi.org/10.5281/zenodo.25020935)
+
+| Archived file | Bytes | SHA-256 |
+|---|---:|---|
+| `jeff-kline/skew-hadamard-exponent-bounds-v0.1.1.zip` | 380777 | `83f2f19562294d5f558ff35a9feedd23770e0f58b1ccae94a51a0d860ff17c2a` |
+
+Zenodo reports MD5 `a2af1004769aefb9e335c0b991687296`. The archived PDF has SHA-256 `7ea54b336546e5c9a327e6b459f0e036753630855be57339190ae7cecad6da6b`. The default-branch PDF adds the version DOI to the title block; its SHA-256 is `3193c0246b08216003e566e462ecc03ed334a5a6bbd9688011eacb9d50ce2e1b`.

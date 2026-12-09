@@ -2,9 +2,11 @@
 
 Jeffery Kline
 
-**Status: version 0.1.1 candidate.** It corrects the credit at odd part 337. Version 0.1.0 was admitted 2026-12-03. Independent expert review is pending.
+**Status: version 0.1.1 admitted 2026-12-09.** It corrects the credit at odd part 337. The archive has been verified. Independent expert review is pending.
 
-[Version 0.1.0 release](https://github.com/jeff-kline/skew-hadamard-exponent-bounds/releases/tag/v0.1.0) · [Version 0.1.0 DOI](https://doi.org/10.5281/zenodo.24814637) · [All versions](https://doi.org/10.5281/zenodo.24814636) · [Site entry](https://jeff-kline.github.io/#project-skew-hadamard-exponent-bounds)
+[![Version DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25020935.svg)](https://doi.org/10.5281/zenodo.25020935)
+
+[Release v0.1.1](https://github.com/jeff-kline/skew-hadamard-exponent-bounds/releases/tag/v0.1.1) · [All versions](https://doi.org/10.5281/zenodo.24814636) · [Version 0.1.0](https://github.com/jeff-kline/skew-hadamard-exponent-bounds/releases/tag/v0.1.0) · [Site entry](https://jeff-kline.github.io/#project-skew-hadamard-exponent-bounds)
 
 [Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Prior-work record](prior-work.md)
 
@@ -101,7 +103,7 @@ Run `make paper` with pdfLaTeX. The build uses a fixed timestamp and fails on un
 
 ## Citation
 
-Jeffery Kline, *Explicit exponent bounds for skew Hadamard matrices with prime-power odd part*, version 0.1.1. See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
+Jeffery Kline, *Explicit exponent bounds for skew Hadamard matrices with prime-power odd part*, version 0.1.1, [doi:10.5281/zenodo.25020935](https://doi.org/10.5281/zenodo.25020935). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
 ## License
 

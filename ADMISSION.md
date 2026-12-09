@@ -1,16 +1,18 @@
 # Admission record
 
-Current verdict: ADMITTED for version 0.1.0. Version 0.1.1 is a release candidate and is not yet admitted.
+**Current verdict: ADMITTED.**
 
-## Version 0.1.1 candidate (2026-12-09)
+## Version 0.1.1 (admitted 2026-12-09)
+
+Version 0.1.1 was published and admitted on 9 December 2026 (Chicago). [GitHub release](https://github.com/jeff-kline/skew-hadamard-exponent-bounds/releases/tag/v0.1.1) · [Version DOI](https://doi.org/10.5281/zenodo.25020935). The Zenodo deposit is byte-identical to the GitHub tag archive; see [VERIFICATION.md](VERIFICATION.md). The author deferred the update of the site entry, which still links version 0.1.0. Admission is not peer review.
 
 Version 0.1.1 corrects the credit at odd part 337, where Russo and Vincent constructed order 2696, exponent 3, on 2026-11-25, eight days before version 0.1.0. No theorem, proof or certificate changed.
 
 | Gate | Status | Evidence |
 |---|---|---|
 | P1, historical credit | PASS for the corrected statement | Russo and Vincent's commit b25005b (2026-11-25) gives order 2696; the survey arXiv:2612.12658 records exponent 3 at 337 and credits it to them (reference [71]), and records the exponents given here at the other eight odd parts. |
-| A1, claims and evidence | PASS, pending the candidate audit | Abstract, table in Theorem 1, the comparison after it, *What is new*, the end-of-paper correction, README and CORRECTIONS.md give the same credit. |
-| R1, reproduction | PASS, pending tag and archive | `make verify` reproduces the recorded output; the PDF hash is in [VERIFICATION.md](VERIFICATION.md). |
+| A1, claims and evidence | PASS | Abstract, table in Theorem 1, the comparison after it, *What is new*, the end-of-paper correction, README and CORRECTIONS.md give the same credit. |
+| R1, reproduction and archive | PASS | `make verify` reproduces the recorded output. The Zenodo ZIP matched the GitHub tag archive byte for byte. [Verification](VERIFICATION.md) |
 
 ## Version 0.1.0
 

@@ -4,7 +4,7 @@ Version 0.1.0 was released on 3 December 2026. The post-archive update adds the 
 
 After publication, substantive revisions receive a new version linked to the original archive. An error affecting a theorem or a certificate will be identified by statement and affected versions, with a corrected proof or a withdrawal notice.
 
-## Version 0.1.1 (candidate, 2026-12-09)
+## Version 0.1.1 (released 2026-12-09, [doi:10.5281/zenodo.25020935](https://doi.org/10.5281/zenodo.25020935))
 
 Version 0.1.1 carries the correction below into the paper. The abstract says that Russo and Vincent had already reached exponent 3 at 337. The table in Theorem 1 marks the 337 row with an asterisk, the comparison after the table and the *What is new* paragraph credit their order 2696, and a correction section at the end of the paper states what version 0.1.0 claimed. The README introduction, table and *What is new* match. No theorem, proof or certificate changed; `make verify` reproduces the recorded output.
 
